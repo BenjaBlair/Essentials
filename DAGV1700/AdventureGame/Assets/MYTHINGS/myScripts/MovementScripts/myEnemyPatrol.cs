@@ -37,13 +37,13 @@ public class myEnemyPatrol : MonoBehaviour
     {
         float distToPlayer = Vector3.Distance(player.position, transform.position);
 
-        if (distToPlayer < 3f) // player within range begin chasing
+        if (distToPlayer < 3f && !GameManager.Instance.inEvent) // player within range begin chasing. break chase if player leaves range or interacts with infoStone
         {
             isChasing = true;
             target = player;
             agent.speed = speed * 1.5f;
         }
-        else if (isChasing)//player left range resume patrol
+        else if (isChasing)//break chase, resume patrol
         {
             isChasing = false;
 

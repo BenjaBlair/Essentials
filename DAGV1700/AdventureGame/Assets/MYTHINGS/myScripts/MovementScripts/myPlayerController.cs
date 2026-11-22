@@ -20,6 +20,7 @@ public class myPlayerController : MonoBehaviour
     public CharacterController controller;
     public float moveInput;
     public bool hasJumped = false;
+    public bool canMove = true;
 
     private Vector3 velocity;
 
@@ -39,8 +40,12 @@ public class myPlayerController : MonoBehaviour
 
     private void Update()
     {
-        HandleInput();
         ApplyGroundedAndGravityLogic();
+
+        if (canMove) HandleInput();
+
+        if (!canMove) moveInput = 0f;
+
         ExecuteMovement();
     }
 
@@ -77,7 +82,7 @@ public class myPlayerController : MonoBehaviour
             velocity.y += gravity * Time.deltaTime;
         }
 
-        // Visual debug for raycast length in Scene View
+        // Visual raycast in Scene View
         Debug.DrawRay(transform.position, Vector3.down * raycastDistance, isRaycastGrounded ? Color.green : Color.red);
     }
 
