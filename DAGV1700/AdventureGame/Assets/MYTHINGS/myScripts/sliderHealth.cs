@@ -41,6 +41,7 @@ public class sliderHealth : MonoBehaviour
         if (newValue <= 0f)
         {
             Debug.LogWarning("YOU DIED");
+            GameManager.Instance.GameOver();
             //SceneManager.LoadScene(
             //    SceneManager.GetActiveScene().buildIndex
             //);

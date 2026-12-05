@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.AI;
+using System.Collections;
 
 [RequireComponent(typeof(NavMeshAgent))]
 public class myEnemyPatrol : MonoBehaviour
@@ -8,6 +9,7 @@ public class myEnemyPatrol : MonoBehaviour
     public Transform player;
     private NavMeshAgent agent;
     private bool isChasing = false;
+    private bool canChase = true;
 
     //patrol between points
     public Transform pointA;
@@ -37,7 +39,7 @@ public class myEnemyPatrol : MonoBehaviour
     {
         float distToPlayer = Vector3.Distance(player.position, transform.position);
 
-        if (distToPlayer < 3f && !GameManager.Instance.inEvent) // player within range begin chasing. break chase if player leaves range or interacts with infoStone
+        if (distToPlayer < 3f && !GameManager.Instance.inEvent && canChase) // player within range begin chasing. break chase if player leaves range or interacts with infoStone
         {
             isChasing = true;
             target = player;
@@ -66,5 +68,17 @@ public class myEnemyPatrol : MonoBehaviour
         {
             target = target == pointA ? pointB : pointA;
         }
+    }
+
+    public void HitPlayerBuffer(float time)
+    {
+        StartCoroutine(CanChaseCooldown(time));
+    }
+
+    IEnumerator CanChaseCooldown(float time) // force crow to back off after damaging player
+    {
+        canChase = false;
+        yield return new WaitForSeconds(time);
+        canChase = true;
     }
 }
