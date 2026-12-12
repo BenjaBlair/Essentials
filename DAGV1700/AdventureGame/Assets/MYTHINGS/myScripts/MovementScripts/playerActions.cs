@@ -13,6 +13,7 @@ public class playerActions : MonoBehaviour
     {
         useItem();
         Interact();
+        Pause();
     }
 
     void useItem()
@@ -50,5 +51,13 @@ public class playerActions : MonoBehaviour
         canInteract = false;
         yield return new WaitForSeconds(time);
         canInteract = true;
+    }
+
+    void Pause()
+    {
+        if (Input.GetButtonDown("Esc"))
+        {
+            GameManager.Instance.PauseGame();
+        }
     }
 }

@@ -185,8 +185,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4278190080
+  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -280,7 +280,7 @@ Transform:
   m_GameObject: {fileID: 16763502}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 1.6400006, y: -1.5831556, z: -0.03676851}
+  m_LocalPosition: {x: 1.6400006, y: -1.19, z: -0.03676851}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -460,7 +460,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 91249013}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 583308290}
+        m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+        m_MethodName: NextLevel
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &91249013
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1477,7 +1489,7 @@ Transform:
   m_GameObject: {fileID: 581746482}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -8.36, y: -1.5831556, z: -0.03676851}
+  m_LocalPosition: {x: -8.36, y: -1.19, z: -0.03676851}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1518,6 +1530,8 @@ MonoBehaviour:
   cam: {fileID: 1644980381}
   playerInteracting: 0
   inEvent: 0
+  isPaused: 0
+  canPause: 1
   crowTransform: {fileID: 937584991}
   gamestatePanel: {fileID: 846708859}
   gamestateText: {fileID: 506898146}
@@ -2081,6 +2095,18 @@ MonoBehaviour:
   triggerEvent:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 1644980381}
+        m_TargetAssemblyTypeName: camMovment, Assembly-CSharp
+        m_MethodName: QuickShake
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 15
+          m_FloatArgument: 1
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
       - m_Target: {fileID: 11400000, guid: 5783626728774174daed5d7d8c3665da, type: 2}
         m_TargetAssemblyTypeName: FloatData, Assembly-CSharp
         m_MethodName: UpdateValue
@@ -2858,6 +2884,18 @@ MonoBehaviour:
   awakeEvent:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 11400000, guid: 5783626728774174daed5d7d8c3665da, type: 2}
+        m_TargetAssemblyTypeName: FloatData, Assembly-CSharp
+        m_MethodName: UpdateValue
+        m_Mode: 4
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 1
+          m_FloatArgument: 2
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
       - m_Target: {fileID: 11400000, guid: 8620cff1a96e11d49b46912f6d89ddec, type: 2}
         m_TargetAssemblyTypeName: mySimpleIntData, Assembly-CSharp
         m_MethodName: SetValue
@@ -2873,18 +2911,6 @@ MonoBehaviour:
   startEvent:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 11400000, guid: 5783626728774174daed5d7d8c3665da, type: 2}
-        m_TargetAssemblyTypeName: FloatData, Assembly-CSharp
-        m_MethodName: UpdateValue
-        m_Mode: 4
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 1
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 1917126463}
         m_TargetAssemblyTypeName: sliderHealth, Assembly-CSharp
         m_MethodName: UpdateWithFloatData
@@ -14515,8 +14541,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4278190080
+  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -14911,7 +14937,7 @@ Transform:
   m_GameObject: {fileID: 2002255348}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -9.773848, y: -3.57, z: 0.024125399}
+  m_LocalPosition: {x: -9.773848, y: -3.1768444, z: 0.024125399}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -15657,6 +15683,67 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!1001 &5131751386641389371
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 133825436079138697, guid: 67dddeaeb8d231149ab5a3eaec1356c7, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -12.76
+      objectReference: {fileID: 0}
+    - target: {fileID: 133825436079138697, guid: 67dddeaeb8d231149ab5a3eaec1356c7, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1.54
+      objectReference: {fileID: 0}
+    - target: {fileID: 133825436079138697, guid: 67dddeaeb8d231149ab5a3eaec1356c7, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 133825436079138697, guid: 67dddeaeb8d231149ab5a3eaec1356c7, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 133825436079138697, guid: 67dddeaeb8d231149ab5a3eaec1356c7, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 133825436079138697, guid: 67dddeaeb8d231149ab5a3eaec1356c7, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 133825436079138697, guid: 67dddeaeb8d231149ab5a3eaec1356c7, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 133825436079138697, guid: 67dddeaeb8d231149ab5a3eaec1356c7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 133825436079138697, guid: 67dddeaeb8d231149ab5a3eaec1356c7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 133825436079138697, guid: 67dddeaeb8d231149ab5a3eaec1356c7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 432756551723473014, guid: 67dddeaeb8d231149ab5a3eaec1356c7, type: 3}
+      propertyPath: m_Name
+      value: SpeedKiwi
+      objectReference: {fileID: 0}
+    - target: {fileID: 4922925574285073320, guid: 67dddeaeb8d231149ab5a3eaec1356c7, type: 3}
+      propertyPath: triggerEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 583308290}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 67dddeaeb8d231149ab5a3eaec1356c7, type: 3}
 --- !u!212 &5284395555369203099
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -20742,6 +20829,7 @@ SceneRoots:
   - {fileID: 583308291}
   - {fileID: 1644980380}
   - {fileID: 4408630075722686773}
+  - {fileID: 5131751386641389371}
   - {fileID: 2491075598191582105}
   - {fileID: 3330716405797477285}
   - {fileID: 5325051410468918889}

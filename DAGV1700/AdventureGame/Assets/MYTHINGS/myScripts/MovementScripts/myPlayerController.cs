@@ -58,6 +58,7 @@ public class myPlayerController : MonoBehaviour
         {
             velocity.y = Mathf.Sqrt(jumpForce * -2f * gravity);
             hasJumped = true;
+            GameManager.Instance.canPause = false;
         }
     }
 
@@ -75,6 +76,7 @@ public class myPlayerController : MonoBehaviour
             }
 
             hasJumped = false;
+            GameManager.Instance.canPause = true;
         }
         else
         {

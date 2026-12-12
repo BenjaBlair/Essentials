@@ -12,7 +12,6 @@ public class sliderHealth : MonoBehaviour
     private void Awake()
     {
         sliderObj = GetComponent<Slider>();
-        UpdateWithFloatData();
     }
 
     public void UpdateWithFloatData()
@@ -22,10 +21,22 @@ public class sliderHealth : MonoBehaviour
         if (dataObj is SimpleFloatData simpleData)
         {
             newValue = simpleData.value;
+
+            if (newValue < 1e-5f || Mathf.Approximately(newValue, 0f))
+            {
+                simpleData.value = 0f;
+                newValue = 0f;
+            }
         }
         else if (dataObj is FloatData floatData)
         {
             newValue = floatData.Value;
+
+            if (newValue < 1e-5f || Mathf.Approximately(newValue, 0f))
+            {
+                floatData.Value = 0f;
+                newValue = 0f;
+            }
         }
         else
         {
@@ -38,13 +49,12 @@ public class sliderHealth : MonoBehaviour
 
         sliderObj.value = newValue;
 
-        if (newValue <= 0f)
+        if (newValue < 1e-5f || Mathf.Approximately(newValue, 0f)) // prevents rounding errors
         {
+            newValue = 0f;
+            sliderObj.value = newValue;
             Debug.LogWarning("YOU DIED");
             GameManager.Instance.GameOver();
-            //SceneManager.LoadScene(
-            //    SceneManager.GetActiveScene().buildIndex
-            //);
         }
     }
 }

@@ -14,6 +14,8 @@ public class GameManager : MonoBehaviour
     public camMovment cam;
     public bool playerInteracting = false;
     public bool inEvent = false;
+    public bool isPaused = false;
+    public bool canPause = true;
 
     public Transform crowTransform;
 
@@ -42,12 +44,28 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
+        Time.timeScale = 1f;
+
         gamestatePanel.SetActive(false);
+        Camera.main.orthographicSize = 5f;
+        cam.ResetCamOffset();
     }
 
     public void Interact(bool set)
     {
         playerInteracting = set;
+    }
+
+    public void PlayerSpeedBoost()
+    {
+        StartCoroutine(SpeedBoostDuration());
+    }
+
+    IEnumerator SpeedBoostDuration()
+    {
+        player.moveSpeed = 8.5f;
+        yield return new WaitForSeconds(10f);
+        player.moveSpeed = 5f;
     }
 
     public void GrowApple(float time) //time to respawn
@@ -84,32 +102,89 @@ public class GameManager : MonoBehaviour
         inEvent = false;
     }
 
+    public void PauseGame()// freeze all states zoom in and hide next button
+    {
+        if (!isPaused && canPause && !inEvent)
+        {
+            Time.timeScale = 0f;
+
+            isPaused = true;
+            gamestateText.text = "-Paused-";
+            victoryText.SetActive(false);
+            nextlvlButton.SetActive(false);
+            //panel is ready
+            gamestatePanel.SetActive(true);
+            player.canMove = false;
+            inEvent = true;
+
+            cam.ResetCamOffset();
+            Camera.main.orthographicSize = 3f;
+            float i = Random.Range(0f, 1f);
+            if (i > 0.5f) cam.offset.x = 3.5f;
+            else cam.offset.x = -3.5f;
+            cam.offset.y = 1f;
+        }
+        else if (isPaused)
+        {
+            Time.timeScale = 1f;
+
+            isPaused = false;
+            gamestatePanel.SetActive(false);
+            player.canMove = true;
+            inEvent = false;
+            Camera.main.orthographicSize = 5f;
+            cam.ResetCamOffset();
+        }
+    }
+
     public void GameOver() // all health lost or maybe times up
     {
-        gamestateText.text = "Game Over!";
-        victoryText.SetActive(false);
-        nextlvlButton.SetActive(false);
-        //panel is ready
-        gamestatePanel.SetActive(true);
-        player.canMove = false;
-        inEvent = true;
+        if (!inEvent)
+        {
+            gamestateText.text = "Game Over!";
+            victoryText.SetActive(false);
+            nextlvlButton.SetActive(false);
+            //panel is ready
+            gamestatePanel.SetActive(true);
+            player.canMove = false;
+            inEvent = true;
+
+            cam.ResetCamOffset();
+            Camera.main.orthographicSize = 3f;
+            float i = Random.Range(0f, 1f);
+            if (i > 0.5f) cam.offset.x = 3.5f;
+            else cam.offset.x = -3.5f;
+            cam.offset.y = 1f;
+        }
     }
 
     public void Victory() //all cookies collected
     {
-        gamestateText.text = "Victory!";
-        victoryText.SetActive(true);
-        nextlvlButton.SetActive(true);
-        //panel is ready
-        gamestatePanel.SetActive(true);
-        player.canMove = false;
-        inEvent = true;
+        if (!inEvent)
+        {
+            gamestateText.text = "Victory!";
+            victoryText.SetActive(true);
+            nextlvlButton.SetActive(true);
+            //panel is ready
+            gamestatePanel.SetActive(true);
+            player.canMove = false;
+            inEvent = true;
+
+            cam.ResetCamOffset();
+            Camera.main.orthographicSize = 3f;
+            float i = Random.Range(0f, 1f);
+            if (i > 0.5f) cam.offset.x = 3.5f;
+            else cam.offset.x = -3.5f;
+            cam.offset.y = 1f;
+        }
     }
 
     public void Restart()
     {
         player.canMove = true;
         inEvent = false;
+        Camera.main.orthographicSize = 5f;
+        cam.ResetCamOffset();
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex); // or 1 because you only have 2 scenes
     }
 
@@ -126,5 +201,11 @@ public class GameManager : MonoBehaviour
         // if you plan on having more levels, check current level and compare to total levels index, then if there are more levels load(current+1)
         player.canMove = true;
         inEvent = false;
+        Camera.main.orthographicSize = 5f;
+        cam.ResetCamOffset();
+
+        int currentLvl = SceneManager.GetActiveScene().buildIndex;
+        int next = currentLvl + 1;
+        SceneManager.LoadScene(next < SceneManager.sceneCountInBuildSettings ? next : 0);
     }
 }
